@@ -32,7 +32,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 
     if ($chosenCount === 0) {
-        $error = 'Pilih setidaknya satu gejala dengan jawaban “Mungkin” atau “Ya”.';
+        $error = 'Pilih setidaknya satu gejala dengan jawaban "Tidak ditemukan", "Kurang terlihat" atau "Terlihat jelas".';
     } else {
         $stmt = $pdo->query("
             SELECT kb.disease_id, kb.symptom_id, kb.mb, kb.md
@@ -97,7 +97,7 @@ $top = $results[0] ?? null;
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>PlantCare — Sistem Pakar Tanaman Hias</title>
+  <title>TANAMI -Sistem Pakar Tanaman Hias</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
@@ -105,7 +105,7 @@ $top = $results[0] ?? null;
 </head>
 <body>
 <header class="site-header">
-  <a class="brand" href="index.php"><span class="brand-mark">✿</span><span>plant<span>care</span></span></a>
+  <a class="brand" href="index.php"><span class="brand-mark">✿</span><span>TANAMI</span></span></a>
   <nav><a href="#beranda">Beranda</a><a href="#tentang">Tentang</a><a href="#konsultasi">Konsultasi</a><a href="#referensi">Panduan</a></nav>
 </header>
 
@@ -115,7 +115,7 @@ $top = $results[0] ?? null;
   <div class="hero-copy">
     <p class="eyebrow"><span></span> SISTEM PAKAR TANAMAN HIAS</p>
     <h1>Rawat tanamanmu dengan <em>lebih memahami.</em></h1>
-    <p class="hero-text">Kenali kemungkinan masalah pada tanaman hias melalui gejala yang kamu amati. PlantCare membantu memberikan analisis awal dengan metode Certainty Factor.</p>
+    <p class="hero-text">Kenali kemungkinan masalah pada tanaman hias melalui gejala yang kamu amati. TANAMI membantu memberikan analisis awal dengan metode Certainty Factor.</p>
     <div class="hero-actions"><a class="button button-dark" href="#konsultasi">Mulai konsultasi <span>→</span></a><a class="text-link" href="#tentang">Pelajari sistemnya</a></div>
     <div class="hero-note"><span class="note-icon">✳</span><span>Kenali gejala · Pahami kemungkinan · Temukan langkah perawatan</span></div>
   </div>
@@ -205,7 +205,7 @@ $top = $results[0] ?? null;
     <?php endforeach; ?>
   </div>
   <?php endif; ?>
-  <p class="disclaimer">Catatan: hasil PlantCare merupakan informasi awal, bukan pengganti pemeriksaan langsung oleh ahli tanaman. Gejala yang mirip dapat disebabkan oleh faktor berbeda. Nilai pengetahuan pada versi awal ini masih berupa data simulasi dan perlu divalidasi oleh pakar.</p>
+  <p class="disclaimer">Catatan: hasil TANAMI merupakan informasi awal, bukan pengganti pemeriksaan langsung oleh ahli tanaman. Gejala yang mirip dapat disebabkan oleh faktor berbeda. Nilai pengetahuan pada versi awal ini masih berupa data simulasi dan perlu divalidasi oleh pakar.</p>
   <a class="button button-outline" href="index.php#konsultasi">← Konsultasi ulang</a>
 </section>
 <?php elseif ($_SERVER['REQUEST_METHOD'] === 'POST' && $chosenCount > 0): ?>
@@ -221,6 +221,6 @@ $top = $results[0] ?? null;
   </div>
 </section>
 </main>
-<footer class="site-footer"><a class="brand" href="#beranda"><span class="brand-mark">✿</span><span>plant<span>care</span></span></a><p>Sistem Pakar Deteksi Masalah Tanaman Hias · Metode Certainty Factor</p><small>Project akademik — berjalan secara lokal</small></footer>
+<footer class="site-footer"><a class="brand" href="#beranda"><span class="brand-mark">✿</span><span>plant<span>care</span></span></a><p>Sistem Pakar Deteksi Masalah Tanaman Hias · Metode Certainty Factor</p><small>© 2026 TANAMI</small></footer>
 </body>
 </html>
