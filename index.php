@@ -104,11 +104,7 @@ $top = $results[0] ?? null;
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header class="site-header">
-  <a class="brand" href="index.php"><span class="brand-mark">✿</span><span>plant<span>care</span></span></a>
-  <nav><a href="#beranda">Beranda</a><a href="#tentang">Tentang</a><a href="#konsultasi">Konsultasi</a><a href="#referensi">Panduan</a></nav>
-  <a class="nav-cta" href="#konsultasi">Mulai deteksi <span>↗</span></a>
-</header>
+
 
 <main>
 <section class="hero" id="beranda">
