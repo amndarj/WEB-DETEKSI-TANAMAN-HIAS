@@ -9,12 +9,9 @@ $symptoms = $pdo->query("SELECT * FROM symptoms ORDER BY id")->fetchAll();
 $diseases = $pdo->query("SELECT * FROM diseases ORDER BY id")->fetchAll();
 
 $levels = [
-    '0' => 'Tidak mengalami',
-    '0.2' => 'Tidak tahu / belum yakin',
-    '0.4' => 'Sedikit yakin',
-    '0.6' => 'Cukup yakin',
-    '0.8' => 'Yakin',
-    '1' => 'Sangat yakin',
+    '0' => 'Tidak ditemukan',
+    '0.5' => 'Kurang terlihat',
+    '1' => 'Terlihat jelas',
 ];
 
 $results = [];
@@ -35,7 +32,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 
     if ($chosenCount === 0) {
-        $error = 'Pilih setidaknya satu gejala dengan tingkat keyakinan di atas “Tidak mengalami”.';
+        $error = 'Pilih setidaknya satu gejala dengan jawaban “Mungkin” atau “Ya”.';
     } else {
         $stmt = $pdo->query("
             SELECT kb.disease_id, kb.symptom_id, kb.mb, kb.md
@@ -44,7 +41,18 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         ");
         $rules = $stmt->fetchAll();
 
+        // Siapkan seluruh masalah agar hasil akhir dapat membandingkan
+        // kelima masalah, termasuk yang memperoleh nilai CF 0.
         $byDisease = [];
+        foreach ($diseases as $disease) {
+            $did = (int)$disease['id'];
+            $byDisease[$did] = [
+                'cf' => 0.0,
+                'matched' => [],
+                'calculation' => []
+            ];
+        }
+
         foreach ($rules as $rule) {
             $sid = (int)$rule['symptom_id'];
             $userCF = $cleanAnswers[$sid] ?? 0;
@@ -54,21 +62,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $combinedEvidence = $expertCF * $userCF;
             $did = (int)$rule['disease_id'];
 
-            if (!isset($byDisease[$did])) {
-                $byDisease[$did] = [
-                    'cf' => null,
-                    'matched' => [],
-                    'calculation' => []
-                ];
-            }
-
             $current = $byDisease[$did]['cf'];
-            if ($current === null) {
-                $combined = $combinedEvidence;
-            } else {
-                // Rumus kombinasi CF untuk dua evidence bernilai positif.
-                $combined = $current + ($combinedEvidence * (1 - $current));
-            }
+
+            // Rumus kombinasi CF untuk evidence positif.
+            $combined = $current + ($combinedEvidence * (1 - $current));
 
             $byDisease[$did]['cf'] = $combined;
             $byDisease[$did]['matched'][] = [
@@ -84,7 +81,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         foreach ($diseases as $d) $diseaseById[(int)$d['id']] = $d;
 
         foreach ($byDisease as $did => $data) {
-            if ($data['cf'] === null || !isset($diseaseById[$did])) continue;
+            if (!isset($diseaseById[$did])) continue;
             $data['disease'] = $diseaseById[$did];
             $data['percentage'] = max(0, min(1, $data['cf'])) * 100;
             $results[] = $data;
@@ -145,14 +142,13 @@ $top = $results[0] ?? null;
   <div class="section-heading">
     <p class="eyebrow"><span></span> PLANT CHECK-UP</p>
     <h2>Bagaimana kondisi <em>tanamanmu?</em></h2>
-    <p>Isi konsultasi berdasarkan pengamatan. Pilih “Tidak mengalami” jika gejala tidak ditemukan.</p>
   </div>
 
   <?php if ($error): ?><div class="alert"><?=h($error)?></div><?php endif; ?>
 
   <form method="post" action="#hasil" class="consult-form">
     <div class="form-top"><div><span class="form-kicker">FORM KONSULTASI</span><h3>Daftar gejala tanaman</h3></div><span class="question-count"><?=count($symptoms)?> GEJALA</span></div>
-    <p class="form-instruction">Pilih tingkat keyakinan untuk setiap gejala yang diamati.</p>
+    <p class="form-instruction">Pilih salah satu jawaban untuk setiap gejala yang diamati</p>
     <div class="symptom-list">
       <?php foreach ($symptoms as $i => $symptom): ?>
       <div class="symptom-row">
@@ -217,7 +213,7 @@ $top = $results[0] ?? null;
 <?php endif; ?>
 
 <section class="guide-section" id="referensi">
-  <div class="guide-heading"><div><p class="eyebrow"><span></span> PLANT NOTES</p><h2>Memahami <em>masalah tanaman.</em></h2></div><p>Kenali beberapa masalah yang menjadi cakupan awal basis pengetahuan PlantCare.</p></div>
+  <div class="guide-heading"><div><p class="eyebrow"><span></span> PLANT NOTES</p><h2>Memahami <em>masalah tanaman.</em></h2></div><p></p></div>
   <div class="guide-grid">
     <?php foreach ($diseases as $index => $disease): ?>
     <article class="guide-card"><span class="guide-index">0<?=($index+1)?></span><span class="guide-flower"><?=['❋','✿','❀','✳','❃','✾'][$index%6]?></span><h3><?=h($disease['name'])?></h3><p><?=h($disease['description'])?></p></article>
