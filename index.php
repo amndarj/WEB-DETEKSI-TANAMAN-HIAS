@@ -102,10 +102,31 @@ $top = $results[0] ?? null;
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/style.css">
+
+<style>
+/* Penyesuaian navbar dan jarak hero Tanami */
+.site-header nav a {
+  color: #879d7b;
+  transition: color .2s ease;
+}
+.site-header nav a:hover,
+.site-header nav a:focus-visible {
+  color: #294832;
+}
+.hero {
+  padding-top: 48px !important;
+}
+@media (max-width: 760px) {
+  .hero {
+    padding-top: 34px !important;
+  }
+}
+</style>
+
 </head>
 <body>
 <header class="site-header">
-  <a class="brand" href="index.php"><span class="brand-mark">✿</span><span>TANAMI</span></span></a>
+  <a class="brand" href="index.php"><span class="brand-mark">✿</span><span>TANAMI</span></a>
   <nav><a href="#beranda">Beranda</a><a href="#tentang">Tentang</a><a href="#konsultasi">Konsultasi</a><a href="#referensi">Panduan</a></nav>
 </header>
 

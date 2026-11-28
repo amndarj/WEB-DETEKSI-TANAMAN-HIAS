@@ -9,12 +9,9 @@ $symptoms = $pdo->query("SELECT * FROM symptoms ORDER BY id")->fetchAll();
 $diseases = $pdo->query("SELECT * FROM diseases ORDER BY id")->fetchAll();
 
 $levels = [
-    '0' => 'Tidak mengalami',
-    '0.2' => 'Tidak tahu / belum yakin',
-    '0.4' => 'Sedikit yakin',
-    '0.6' => 'Cukup yakin',
-    '0.8' => 'Yakin',
-    '1' => 'Sangat yakin',
+    '0' => 'Tidak ditemukan',
+    '0.5' => 'Kurang terlihat',
+    '1' => 'Terlihat jelas',
 ];
 
 $results = [];
@@ -35,7 +32,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 
     if ($chosenCount === 0) {
-        $error = 'Pilih setidaknya satu gejala dengan tingkat keyakinan di atas “Tidak mengalami”.';
+        $error = 'Pilih setidaknya satu gejala dengan jawaban "Tidak ditemukan", "Kurang terlihat" atau "Terlihat jelas".';
     } else {
         $stmt = $pdo->query("
             SELECT kb.disease_id, kb.symptom_id, kb.mb, kb.md
@@ -44,7 +41,18 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         ");
         $rules = $stmt->fetchAll();
 
+        // Siapkan seluruh masalah agar hasil akhir dapat membandingkan
+        // kelima masalah, termasuk yang memperoleh nilai CF 0.
         $byDisease = [];
+        foreach ($diseases as $disease) {
+            $did = (int)$disease['id'];
+            $byDisease[$did] = [
+                'cf' => 0.0,
+                'matched' => [],
+                'calculation' => []
+            ];
+        }
+
         foreach ($rules as $rule) {
             $sid = (int)$rule['symptom_id'];
             $userCF = $cleanAnswers[$sid] ?? 0;
@@ -54,21 +62,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $combinedEvidence = $expertCF * $userCF;
             $did = (int)$rule['disease_id'];
 
-            if (!isset($byDisease[$did])) {
-                $byDisease[$did] = [
-                    'cf' => null,
-                    'matched' => [],
-                    'calculation' => []
-                ];
-            }
-
             $current = $byDisease[$did]['cf'];
-            if ($current === null) {
-                $combined = $combinedEvidence;
-            } else {
-                // Rumus kombinasi CF untuk dua evidence bernilai positif.
-                $combined = $current + ($combinedEvidence * (1 - $current));
-            }
+
+            // Rumus kombinasi CF untuk evidence positif.
+            $combined = $current + ($combinedEvidence * (1 - $current));
 
             $byDisease[$did]['cf'] = $combined;
             $byDisease[$did]['matched'][] = [
@@ -84,7 +81,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         foreach ($diseases as $d) $diseaseById[(int)$d['id']] = $d;
 
         foreach ($byDisease as $did => $data) {
-            if ($data['cf'] === null || !isset($diseaseById[$did])) continue;
+            if (!isset($diseaseById[$did])) continue;
             $data['disease'] = $diseaseById[$did];
             $data['percentage'] = max(0, min(1, $data['cf'])) * 100;
             $results[] = $data;
@@ -100,25 +97,25 @@ $top = $results[0] ?? null;
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>PlantCare — Sistem Pakar Tanaman Hias</title>
+  <title>TANAMI -Sistem Pakar Tanaman Hias</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
 <header class="site-header">
-  <a class="brand" href="index.php"><span class="brand-mark">✿</span><span>plant<span>care</span></span></a>
+  <a class="brand" href="index.php"><span class="brand-mark">✿</span><span>TANAMI</span></span></a>
   <nav><a href="#beranda">Beranda</a><a href="#tentang">Tentang</a><a href="#konsultasi">Konsultasi</a><a href="#referensi">Panduan</a></nav>
-  <a class="nav-cta" href="#konsultasi">Mulai deteksi <span>↗</span></a>
 </header>
+
 
 <main>
 <section class="hero" id="beranda">
   <div class="hero-copy">
     <p class="eyebrow"><span></span> SISTEM PAKAR TANAMAN HIAS</p>
     <h1>Rawat tanamanmu dengan <em>lebih memahami.</em></h1>
-    <p class="hero-text">Kenali kemungkinan masalah pada tanaman hias melalui gejala yang kamu amati. PlantCare membantu memberikan analisis awal dengan metode Certainty Factor.</p>
+    <p class="hero-text">Kenali kemungkinan masalah pada tanaman hias melalui gejala yang kamu amati. TANAMI membantu memberikan analisis awal dengan metode Certainty Factor.</p>
     <div class="hero-actions"><a class="button button-dark" href="#konsultasi">Mulai konsultasi <span>→</span></a><a class="text-link" href="#tentang">Pelajari sistemnya</a></div>
     <div class="hero-note"><span class="note-icon">✳</span><span>Kenali gejala · Pahami kemungkinan · Temukan langkah perawatan</span></div>
   </div>
@@ -145,14 +142,13 @@ $top = $results[0] ?? null;
   <div class="section-heading">
     <p class="eyebrow"><span></span> PLANT CHECK-UP</p>
     <h2>Bagaimana kondisi <em>tanamanmu?</em></h2>
-    <p>Isi konsultasi berdasarkan pengamatan. Pilih “Tidak mengalami” jika gejala tidak ditemukan.</p>
   </div>
 
   <?php if ($error): ?><div class="alert"><?=h($error)?></div><?php endif; ?>
 
   <form method="post" action="#hasil" class="consult-form">
     <div class="form-top"><div><span class="form-kicker">FORM KONSULTASI</span><h3>Daftar gejala tanaman</h3></div><span class="question-count"><?=count($symptoms)?> GEJALA</span></div>
-    <p class="form-instruction">Pilih tingkat keyakinan untuk setiap gejala yang diamati.</p>
+    <p class="form-instruction">Pilih salah satu jawaban untuk setiap gejala yang diamati</p>
     <div class="symptom-list">
       <?php foreach ($symptoms as $i => $symptom): ?>
       <div class="symptom-row">
@@ -209,7 +205,7 @@ $top = $results[0] ?? null;
     <?php endforeach; ?>
   </div>
   <?php endif; ?>
-  <p class="disclaimer">Catatan: hasil PlantCare merupakan informasi awal, bukan pengganti pemeriksaan langsung oleh ahli tanaman. Gejala yang mirip dapat disebabkan oleh faktor berbeda. Nilai pengetahuan pada versi awal ini masih berupa data simulasi dan perlu divalidasi oleh pakar.</p>
+  <p class="disclaimer">Catatan: hasil TANAMI merupakan informasi awal, bukan pengganti pemeriksaan langsung oleh ahli tanaman. Gejala yang mirip dapat disebabkan oleh faktor berbeda. Nilai pengetahuan pada versi awal ini masih berupa data simulasi dan perlu divalidasi oleh pakar.</p>
   <a class="button button-outline" href="index.php#konsultasi">← Konsultasi ulang</a>
 </section>
 <?php elseif ($_SERVER['REQUEST_METHOD'] === 'POST' && $chosenCount > 0): ?>
@@ -217,7 +213,7 @@ $top = $results[0] ?? null;
 <?php endif; ?>
 
 <section class="guide-section" id="referensi">
-  <div class="guide-heading"><div><p class="eyebrow"><span></span> PLANT NOTES</p><h2>Memahami <em>masalah tanaman.</em></h2></div><p>Kenali beberapa masalah yang menjadi cakupan awal basis pengetahuan PlantCare.</p></div>
+  <div class="guide-heading"><div><p class="eyebrow"><span></span> PLANT NOTES</p><h2>Memahami <em>masalah tanaman.</em></h2></div><p></p></div>
   <div class="guide-grid">
     <?php foreach ($diseases as $index => $disease): ?>
     <article class="guide-card"><span class="guide-index">0<?=($index+1)?></span><span class="guide-flower"><?=['❋','✿','❀','✳','❃','✾'][$index%6]?></span><h3><?=h($disease['name'])?></h3><p><?=h($disease['description'])?></p></article>
@@ -225,6 +221,6 @@ $top = $results[0] ?? null;
   </div>
 </section>
 </main>
-<footer class="site-footer"><a class="brand" href="#beranda"><span class="brand-mark">✿</span><span>plant<span>care</span></span></a><p>Sistem Pakar Deteksi Masalah Tanaman Hias · Metode Certainty Factor</p><small>Project akademik — berjalan secara lokal</small></footer>
+<footer class="site-footer"><a class="brand" href="#beranda"><span class="brand-mark">✿</span><span>plant<span>care</span></span></a><p>Sistem Pakar Deteksi Masalah Tanaman Hias · Metode Certainty Factor</p><small>© 2026 TANAMI</small></footer>
 </body>
 </html>
