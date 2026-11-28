@@ -97,15 +97,208 @@ $top = $results[0] ?? null;
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>TANAMI -Sistem Pakar Tanaman Hias</title>
+  <title>TANAMI - Sistem Pakar Tanaman Hias</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/style.css">
+
+<style>
+/* Penyesuaian navbar dan jarak hero Tanami */
+.site-header nav a {
+  color: #879d7b;
+  transition: color .2s ease;
+}
+.site-header nav a:hover,
+.site-header nav a:focus-visible {
+  color: #294832;
+}
+.hero {
+  padding-top: 48px !important;
+}
+@media (max-width: 760px) {
+  .hero {
+    padding-top: 34px !important;
+  }
+}
+</style>
+
+
+<style>
+/* ABOUT SECTION - TANAMI: compact botanical visual */
+.tanami-about {
+  padding: 54px max(6.5vw, 28px) 58px;
+  background: #f1f0e7;
+  color: #294832;
+}
+.about-topline {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid #c9cebf;
+  color: #71806a;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+.about-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(440px, 1fr);
+  align-items: center;
+  gap: clamp(34px, 4vw, 58px);
+  padding: 38px 0 8px;
+}
+.about-copy h2 {
+  max-width: 560px;
+  margin: 15px 0 19px;
+  color: #294832;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(38px, 4.6vw, 62px);
+  line-height: 1.07;
+}
+.about-copy h2 em { color: #879d7b; }
+.about-lead {
+  max-width: 560px;
+  margin: 0;
+  color: #405b46;
+  font-size: 16px;
+  line-height: 1.75;
+}
+.about-description {
+  max-width: 550px;
+  margin: 14px 0 0;
+  color: #647363;
+  font-size: 13px;
+  line-height: 1.8;
+}
+.about-link {
+  display: inline-flex;
+  gap: 22px;
+  align-items: center;
+  margin-top: 22px;
+  padding-bottom: 7px;
+  border-bottom: 1px solid #78906d;
+  color: #294832;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+}
+.about-visual {
+  position: relative;
+  width: 100%;
+  max-width: 540px;
+  min-height: 360px;
+  justify-self: stretch;
+  overflow: hidden;
+  padding: 34px 38px 28px;
+  border: 1px solid #d5dacb;
+  border-radius: 46% 46% 18px 18px / 34% 34% 18px 18px;
+  background: linear-gradient(145deg, #e8ebdc 0%, #dce3ce 100%);
+}
+.about-visual::before,
+.about-visual::after {
+  content: "";
+  position: absolute;
+  border: 1px solid rgba(113, 137, 99, .35);
+  border-radius: 50%;
+  pointer-events: none;
+}
+.about-visual::before {
+  width: 245px;
+  height: 245px;
+  right: -68px;
+  top: 28px;
+}
+.about-visual::after {
+  width: 185px;
+  height: 185px;
+  right: -39px;
+  top: 58px;
+}
+.about-visual-label {
+  position: relative;
+  z-index: 2;
+  color: #71806a;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.6px;
+}
+.about-visual-stats {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  gap: 27px;
+  margin-top: 30px;
+}
+.about-visual-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.about-visual-stat strong {
+  color: #31563d;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 42px;
+  line-height: 1;
+}
+.about-visual-stat span {
+  max-width: 92px;
+  color: #52634f;
+  font-size: 9px;
+  font-weight: 700;
+  line-height: 1.45;
+  letter-spacing: .8px;
+  text-transform: uppercase;
+}
+.about-leaf-art {
+  position: absolute;
+  width: 225px;
+  height: 255px;
+  right: 3px;
+  bottom: 18px;
+  z-index: 1;
+  opacity: .88;
+}
+.about-visual-quote {
+  position: relative;
+  z-index: 2;
+  max-width: 285px;
+  margin: 28px 0 0;
+  padding-top: 12px;
+  border-top: 1px solid rgba(113, 137, 99, .4);
+  color: #52634f;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 14px;
+  font-style: italic;
+  line-height: 1.45;
+}
+@media (max-width: 760px) {
+  .tanami-about { padding: 44px 22px 48px; }
+  .about-topline { font-size: 8px; }
+  .about-layout {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    padding: 32px 0 0;
+  }
+  .about-visual {
+    justify-self: center;
+    width: 100%;
+    max-width: 420px;
+    min-height: 310px;
+  }
+}
+@media (max-width: 420px) {
+  .about-visual { padding: 25px 24px; }
+  .about-visual-stats { gap: 18px; }
+  .about-leaf-art { right: -18px; opacity: .72; }
+}
+</style>
+
 </head>
 <body>
 <header class="site-header">
-  <a class="brand" href="index.php"><span class="brand-mark">✿</span><span>TANAMI</span></span></a>
+  <a class="brand" href="index.php"><span class="brand-mark">✿</span><span>TANAMI</span></a>
   <nav><a href="#beranda">Beranda</a><a href="#tentang">Tentang</a><a href="#konsultasi">Konsultasi</a><a href="#referensi">Panduan</a></nav>
 </header>
 
@@ -132,10 +325,56 @@ $top = $results[0] ?? null;
   </div>
 </section>
 
-<section class="intro-strip" id="tentang">
-  <div><span class="strip-number">01 /</span><strong>Amati gejala</strong><small>Pilih kondisi yang terlihat pada tanaman.</small></div>
-  <div><span class="strip-number">02 /</span><strong>Nilai keyakinan</strong><small>Tentukan seberapa yakin kamu terhadap gejala.</small></div>
-  <div><span class="strip-number">03 /</span><strong>Lihat hasil analisis</strong><small>Sistem menghitung kemungkinan berdasarkan CF.</small></div>
+<section class="tanami-about" id="tentang">
+  <div class="about-topline">
+    <span>01 — ABOUT TANAMI</span>
+    <span>GROW WITH UNDERSTANDING</span>
+  </div>
+
+  <div class="about-layout">
+    <div class="about-copy">
+      <p class="eyebrow"><span></span> MENGENAL TANAMI</p>
+      <h2>Merawat dengan <em>memahami.</em></h2>
+      <p class="about-lead">
+        Tanami adalah sistem pakar berbasis web yang membantu
+        mengenali kemungkinan masalah pada tanaman hias
+        berdasarkan gejala yang kamu amati.
+      </p>
+      <p class="about-description">
+        Dengan metode <strong>Certainty Factor</strong>, Tanami
+        menganalisis gejala dan menghitung tingkat keyakinan
+        untuk memberikan informasi awal serta rekomendasi
+        penanganan yang dapat membantu proses perawatan tanaman.
+      </p>
+      <a class="about-link" href="#konsultasi">
+        Kenali kondisi tanamanmu <span>↗</span>
+      </a>
+    </div>
+
+    <aside class="about-visual" aria-label="Ringkasan data TANAMI">
+      <span class="about-visual-label">TANAMI / PLANT NOTES</span>
+      <div class="about-visual-stats">
+        <div class="about-visual-stat">
+          <strong>05</strong>
+          <span>Jenis masalah tanaman</span>
+        </div>
+        <div class="about-visual-stat">
+          <strong>15</strong>
+          <span>Gejala dianalisis</span>
+        </div>
+      </div>
+
+      <svg class="about-leaf-art" viewBox="0 0 175 205" fill="none" aria-hidden="true">
+        <path d="M89 198C91 151 91 105 111 25" stroke="#496B4C" stroke-width="2" stroke-linecap="round"/>
+        <path d="M104 78C66 77 43 51 49 14C83 19 111 39 104 78Z" fill="#829B75"/>
+        <path d="M96 115C123 78 151 76 169 89C155 122 127 139 96 115Z" fill="#6F8C65"/>
+        <path d="M91 151C57 119 30 123 16 145C38 172 66 177 91 151Z" fill="#9BAF8B"/>
+        <path d="M104 79L70 25M97 115L155 91M91 151L30 145" stroke="#496B4C" stroke-width="1.2" stroke-linecap="round" opacity=".65"/>
+      </svg>
+
+      <p class="about-visual-quote">“Every plant tells a story. Learn to understand it.”</p>
+    </aside>
+  </div>
 </section>
 
 <section class="consult-section" id="konsultasi">
@@ -221,6 +460,6 @@ $top = $results[0] ?? null;
   </div>
 </section>
 </main>
-<footer class="site-footer"><a class="brand" href="#beranda"><span class="brand-mark">✿</span><span>plant<span>care</span></span></a><p>Sistem Pakar Deteksi Masalah Tanaman Hias · Metode Certainty Factor</p><small>© 2026 TANAMI</small></footer>
+<footer class="site-footer"><a class="brand" href="#beranda"><span class="brand-mark">✿</span><span>TANAMI</span></a><p>Sistem Pakar Deteksi Masalah Tanaman Hias · Metode Certainty Factor</p><small>© 2026 TANAMI</small></footer>
 </body>
 </html>
