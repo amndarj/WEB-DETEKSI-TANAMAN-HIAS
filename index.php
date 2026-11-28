@@ -314,19 +314,20 @@ $top = $results[0] ?? null;
     <p class="eyebrow"><span></span> SISTEM PAKAR TANAMAN HIAS</p>
     <h1>Rawat tanamanmu dengan <em>lebih memahami.</em></h1>
     <p class="hero-text">Kenali kemungkinan masalah pada tanaman hias melalui gejala yang kamu amati. TANAMI membantu memberikan analisis awal dengan metode Certainty Factor.</p>
-    <div class="hero-actions"><a class="button button-dark" href="#konsultasi">Mulai konsultasi <span>→</span></a><a class="text-link" href="#tentang">Pelajari sistemnya</a></div>
-    <div class="hero-note"><span class="note-icon">✳</span><span>Kenali gejala · Pahami kemungkinan · Temukan langkah perawatan</span></div>
-  </div>
-  <div class="hero-art">
-    <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
-    <div class="art-label label-top">GROW WITH CARE <span>✳</span></div>
-    <div class="plant-illustration">
-      <div class="leaf leaf-a"></div><div class="leaf leaf-b"></div><div class="leaf leaf-c"></div><div class="leaf leaf-d"></div><div class="leaf leaf-e"></div><div class="leaf leaf-f"></div>
-      <div class="stem stem-a"></div><div class="stem stem-b"></div>
-      <div class="pot"><div class="pot-rim"></div></div>
+
+    <div class="hero-actions">
+      <a class="button button-dark" href="#konsultasi">Mulai konsultasi <span>→</span></a>
+      <a class="text-link" href="#tentang">Pelajari sistemnya</a>
     </div>
-    <div class="art-label label-bottom">A LITTLE CARE GOES A LONG WAY</div>
-    <span class="tiny-spark spark-a">✳</span><span class="tiny-spark spark-b">✧</span>
+
+    <div class="hero-note">
+      <span class="note-icon">✳</span>
+      <span>Kenali gejala · Pahami kemungkinan · Temukan langkah perawatan</span>
+    </div>
+  </div>
+
+  <div class="hero-art">
+    <img src="assets/gambar-tanaman.jpg" alt="Tanaman hias">
   </div>
 </section>
 
