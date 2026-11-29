@@ -98,8 +98,8 @@ INSERT INTO symptoms (code, name, description) VALUES
 ('G07', 'Lapisan putih seperti tepung pada daun',
 'Terdapat lapisan putih menyerupai tepung pada permukaan daun.'),
 
-('G08', 'Lapisan putih terlihat pada permukaan daun',
-'Permukaan daun tampak memiliki lapisan putih yang tidak biasa.'),
+('G08', 'Daun mengalami perubahan bentuk atau menggulung',
+'Daun tampak melengkung, menggulung, atau mengalami perubahan bentuk.'),
 
 ('G09', 'Pertumbuhan tanaman melambat',
 'Pertumbuhan daun atau tunas baru terlihat lebih lambat dari biasanya.'),
