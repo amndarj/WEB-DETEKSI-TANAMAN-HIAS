@@ -4,8 +4,8 @@ Teknologi: PHP + MySQL + HTML/CSS
 Target: Laragon / localhost
 
 CARA MENJALANKAN
-1. Ekstrak folder TANAMI ke:
-   C:\laragon\www\TANAMI
+1. Ekstrak folder WEB DETEKSI TANAMAN ke:
+   C:\laragon\www\WEB DETEKSI TANAMAN
 2. Buka Laragon, lalu klik Start All.
 3. Buka http://localhost/phpmyadmin
 4. Pilih tab Import, unggah database.sql, lalu jalankan.
@@ -13,7 +13,7 @@ CARA MENJALANKAN
 5. Jika akun MySQL kamu memakai password, ubah $pass pada config.php.
    Default Laragon sering menggunakan user root tanpa password.
 6. Buka:
-   http://localhost/TANAMI/
+   http://localhost/WEB DETEKSI TANAMAN/
 
 ALUR SISTEM
 1. Pengguna mengisi tingkat keyakinan untuk setiap gejala.
@@ -41,7 +41,7 @@ Tidak ada halaman admin sesuai pilihan pengguna. Pengelolaan basis pengetahuan
 dilakukan melalui database phpMyAdmin.
 
 STRUKTUR
-TANAMI/
+WEB DETEKSI TANAMAN/
   config.php
   database.sql
   index.php
