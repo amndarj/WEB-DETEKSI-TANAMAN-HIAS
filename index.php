@@ -311,7 +311,7 @@ $top = $results[0] ?? null;
 <main>
 <section class="hero" id="beranda">
   <div class="hero-copy">
-    <p class="eyebrow"><span></span> SISTEM PAKAR TANAMAN HIAS</p>
+    <p class="eyebrow">SISTEM PAKAR TANAMAN HIAS</p>
     <h1>Rawat tanamanmu dengan <em>lebih memahami.</em></h1>
     <p class="hero-text">Kenali kemungkinan masalah pada tanaman hias melalui gejala yang kamu amati. TANAMI membantu memberikan analisis awal dengan metode Certainty Factor.</p>
 
@@ -333,13 +333,13 @@ $top = $results[0] ?? null;
 
 <section class="tanami-about" id="tentang">
   <div class="about-topline">
-    <span>01 — ABOUT TANAMI</span>
+    <span>01 ABOUT TANAMI</span>
     <span>GROW WITH UNDERSTANDING</span>
   </div>
 
   <div class="about-layout">
     <div class="about-copy">
-      <p class="eyebrow"><span></span> MENGENAL TANAMI</p>
+      <p class="eyebrow">MENGENAL TANAMI</p>
       <h2>Merawat dengan <em>memahami.</em></h2>
       <p class="about-lead">
         Tanami adalah sistem pakar berbasis web yang membantu
@@ -385,7 +385,7 @@ $top = $results[0] ?? null;
 
 <section class="consult-section" id="konsultasi">
   <div class="section-heading">
-    <p class="eyebrow"><span></span> PLANT CHECK-UP</p>
+    <p class="eyebrow">PLANT CHECK-UP</p>
     <h2>Bagaimana kondisi <em>tanamanmu?</em></h2>
   </div>
 
@@ -416,7 +416,7 @@ $top = $results[0] ?? null;
 <?php if ($_SERVER['REQUEST_METHOD'] === 'POST' && $top): ?>
 <section class="result-section" id="hasil">
   <div class="section-heading result-heading">
-    <p class="eyebrow"><span></span> ANALISIS SELESAI</p>
+    <p class="eyebrow">ANALISIS SELESAI</p>
     <h2>Hasil pemeriksaan <em>tanamanmu.</em></h2>
     <p>Hasil berikut merupakan kemungkinan dengan nilai CF tertinggi dari gejala yang kamu masukkan.</p>
   </div>
@@ -458,7 +458,7 @@ $top = $results[0] ?? null;
 <?php endif; ?>
 
 <section class="guide-section" id="referensi">
-  <div class="guide-heading"><div><p class="eyebrow"><span></span> PLANT NOTES</p><h2>Memahami <em>masalah tanaman.</em></h2></div><p></p></div>
+  <div class="guide-heading"><div><p class="eyebrow">PLANT NOTES</p><h2>Memahami <em>masalah tanaman.</em></h2></div><p></p></div>
   <div class="guide-grid">
     <?php foreach ($diseases as $index => $disease): ?>
     <article class="guide-card"><span class="guide-index">0<?=($index+1)?></span><span class="guide-flower"><?=['❋','✿','❀','✳','❃','✾'][$index%6]?></span><h3><?=h($disease['name'])?></h3><p><?=h($disease['description'])?></p></article>
