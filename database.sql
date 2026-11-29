@@ -1,155 +1,180 @@
+-- phpMyAdmin SQL Dump
+-- version 5.2.3
+-- https://www.phpmyadmin.net/
+--
+-- Host: localhost:3306
+-- Waktu pembuatan: 29 Nov 2026 pada 14.38
+-- Versi server: 8.0.30
+-- Versi PHP: 8.4.24
 
-CREATE DATABASE IF NOT EXISTS plantcare_db
-  CHARACTER SET utf8mb4
-  COLLATE utf8mb4_unicode_ci;
+SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
+START TRANSACTION;
+SET time_zone = "+00:00";
 
-USE plantcare_db;
 
--- Hapus tabel lama
-DROP TABLE IF EXISTS knowledge_base;
-DROP TABLE IF EXISTS symptoms;
-DROP TABLE IF EXISTS diseases;
+/*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
+/*!40101 SET @OLD_CHARACTER_SET_RESULTS=@@CHARACTER_SET_RESULTS */;
+/*!40101 SET @OLD_COLLATION_CONNECTION=@@COLLATION_CONNECTION */;
+/*!40101 SET NAMES utf8mb4 */;
 
--- 1. Tabel masalah tanaman
-CREATE TABLE diseases (
-  id INT AUTO_INCREMENT PRIMARY KEY,
-  code VARCHAR(10) NOT NULL UNIQUE,
-  name VARCHAR(120) NOT NULL,
-  description TEXT NOT NULL,
-  treatment TEXT NOT NULL
-);
+--
+-- Basis data: `plantcare_db`
+--
 
--- 2. Tabel gejala
-CREATE TABLE symptoms (
-  id INT AUTO_INCREMENT PRIMARY KEY,
-  code VARCHAR(10) NOT NULL UNIQUE,
-  name VARCHAR(180) NOT NULL,
-  description VARCHAR(255) NOT NULL
-);
+-- --------------------------------------------------------
 
--- 3. Tabel basis pengetahuan
-CREATE TABLE knowledge_base (
-  id INT AUTO_INCREMENT PRIMARY KEY,
-  disease_id INT NOT NULL,
-  symptom_id INT NOT NULL,
-  mb DECIMAL(4,3) NOT NULL,
-  md DECIMAL(4,3) NOT NULL,
+--
+-- Struktur dari tabel `diseases`
+--
 
-  UNIQUE KEY uq_rule (disease_id, symptom_id),
+CREATE TABLE `diseases` (
+  `id` int NOT NULL,
+  `code` varchar(10) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `name` varchar(120) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `description` text COLLATE utf8mb4_unicode_ci NOT NULL,
+  `treatment` text COLLATE utf8mb4_unicode_ci NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
-  CONSTRAINT fk_kb_disease
-    FOREIGN KEY (disease_id)
-    REFERENCES diseases(id)
-    ON DELETE CASCADE,
+--
+-- Dumping data untuk tabel `diseases`
+--
 
-  CONSTRAINT fk_kb_symptom
-    FOREIGN KEY (symptom_id)
-    REFERENCES symptoms(id)
-    ON DELETE CASCADE,
+INSERT INTO `diseases` (`id`, `code`, `name`, `description`, `treatment`) VALUES
+(1, 'P01', 'Busuk akar', 'Gangguan akar yang sering berkaitan dengan media terlalu lembap dan drainase buruk. Gejalanya dapat berupa daun menguning, batang melemah, dan akar membusuk.', 'Periksa akar dan buang bagian yang membusuk dengan alat bersih. Evaluasi drainase, gunakan media tanam porous, dan atur penyiraman sesuai kebutuhan tanaman.'),
+(2, 'P02', 'Bercak daun', 'Gangguan pada jaringan daun yang ditandai dengan munculnya bercak cokelat atau kehitaman. Penyebabnya dapat beragam, termasuk jamur, bakteri, atau faktor lingkungan.', 'Pisahkan tanaman yang bergejala, hindari daun terlalu lama basah, tingkatkan sirkulasi udara, dan buang daun yang rusak berat.'),
+(3, 'P03', 'Embun tepung', 'Gangguan tanaman yang ditandai dengan munculnya lapisan putih seperti tepung pada permukaan daun.', 'Pisahkan tanaman bila memungkinkan, buang bagian yang terdampak berat, perbaiki sirkulasi udara, dan hindari kelembapan berlebih pada daun.'),
+(4, 'P04', 'Serangan hama pemakan daun', 'Kerusakan daun akibat organisme pemakan jaringan tanaman, misalnya ulat atau beberapa jenis serangga.', 'Periksa bagian bawah daun dan pucuk. Ambil hama yang terlihat secara manual dan gunakan pengendalian yang sesuai dengan jenis hamanya.'),
+(5, 'P05', 'Stres kekurangan air', 'Kondisi ketika tanaman tidak memperoleh air yang cukup sehingga daun dapat layu, menggulung, atau mengering.', 'Periksa kelembapan media sebelum menyiram. Siram secara merata sesuai kebutuhan tanaman dan pastikan air dapat keluar melalui lubang drainase.');
 
-  CHECK (mb >= 0 AND mb <= 1),
-  CHECK (md >= 0 AND md <= 1)
-);
+-- --------------------------------------------------------
 
--- 4. Data masalah tanaman
-INSERT INTO diseases (code, name, description, treatment) VALUES
+--
+-- Struktur dari tabel `knowledge_base`
+--
 
-('P01', 'Busuk akar',
-'Gangguan akar yang sering berkaitan dengan media terlalu lembap dan drainase buruk. Gejalanya dapat berupa daun menguning, batang melemah, dan akar membusuk.',
-'Periksa akar dan buang bagian yang membusuk dengan alat bersih. Evaluasi drainase, gunakan media tanam porous, dan atur penyiraman sesuai kebutuhan tanaman.'),
+CREATE TABLE `knowledge_base` (
+  `id` int NOT NULL,
+  `disease_id` int NOT NULL,
+  `symptom_id` int NOT NULL,
+  `mb` decimal(4,3) NOT NULL,
+  `md` decimal(4,3) NOT NULL
+) ;
 
-('P02', 'Bercak daun',
-'Gangguan pada jaringan daun yang ditandai dengan munculnya bercak cokelat atau kehitaman. Penyebabnya dapat beragam, termasuk jamur, bakteri, atau faktor lingkungan.',
-'Pisahkan tanaman yang bergejala, hindari daun terlalu lama basah, tingkatkan sirkulasi udara, dan buang daun yang rusak berat.'),
+--
+-- Dumping data untuk tabel `knowledge_base`
+--
 
-('P03', 'Embun tepung',
-'Gangguan tanaman yang ditandai dengan munculnya lapisan putih seperti tepung pada permukaan daun.',
-'Pisahkan tanaman bila memungkinkan, buang bagian yang terdampak berat, perbaiki sirkulasi udara, dan hindari kelembapan berlebih pada daun.'),
+INSERT INTO `knowledge_base` (`id`, `disease_id`, `symptom_id`, `mb`, `md`) VALUES
+(1, 1, 1, 0.750, 0.100),
+(2, 1, 2, 0.900, 0.020),
+(3, 1, 3, 0.950, 0.010),
+(4, 2, 4, 0.900, 0.020),
+(5, 2, 5, 0.800, 0.050),
+(6, 2, 6, 0.650, 0.100),
+(7, 3, 7, 0.950, 0.010),
+(8, 3, 8, 0.800, 0.100),
+(9, 3, 9, 0.450, 0.100),
+(10, 4, 10, 0.900, 0.020),
+(11, 4, 11, 0.950, 0.010),
+(12, 4, 12, 0.850, 0.030),
+(13, 5, 13, 0.850, 0.050),
+(14, 5, 14, 0.800, 0.050),
+(15, 5, 15, 0.950, 0.010);
 
-('P04', 'Serangan hama pemakan daun',
-'Kerusakan daun akibat organisme pemakan jaringan tanaman, misalnya ulat atau beberapa jenis serangga.',
-'Periksa bagian bawah daun dan pucuk. Ambil hama yang terlihat secara manual dan gunakan pengendalian yang sesuai dengan jenis hamanya.'),
+-- --------------------------------------------------------
 
-('P05', 'Stres kekurangan air',
-'Kondisi ketika tanaman tidak memperoleh air yang cukup sehingga daun dapat layu, menggulung, atau mengering.',
-'Periksa kelembapan media sebelum menyiram. Siram secara merata sesuai kebutuhan tanaman dan pastikan air dapat keluar melalui lubang drainase.');
+--
+-- Struktur dari tabel `symptoms`
+--
 
--- 5. Data gejala tanaman
-INSERT INTO symptoms (code, name, description) VALUES
+CREATE TABLE `symptoms` (
+  `id` int NOT NULL,
+  `code` varchar(10) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `name` varchar(180) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `description` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
-('G01', 'Daun menguning',
-'Warna daun berubah menjadi kuning pada sebagian atau seluruh permukaan.'),
+--
+-- Dumping data untuk tabel `symptoms`
+--
 
-('G02', 'Batang atau pangkal tanaman terasa lunak',
-'Bagian batang atau pangkal tanaman tampak melemah atau lunak.'),
+INSERT INTO `symptoms` (`id`, `code`, `name`, `description`) VALUES
+(1, 'G01', 'Daun menguning', 'Warna daun berubah menjadi kuning pada sebagian atau seluruh permukaan.'),
+(2, 'G02', 'Batang atau pangkal tanaman terasa lunak', 'Bagian batang atau pangkal tanaman tampak melemah atau lunak.'),
+(3, 'G03', 'Akar berwarna gelap dan bertekstur lembek', 'Akar tampak lebih gelap dan tidak kokoh saat diperiksa.'),
+(4, 'G04', 'Bercak coklat atau kehitaman pada daun', 'Muncul bercak berwarna coklat atau gelap pada jaringan daun.'),
+(5, 'G05', 'Bercak pada daun semakin meluas', 'Ukuran atau area bercak pada daun terlihat bertambah.'),
+(6, 'G06', 'Daun mengalami kerusakan atau rontok', 'Ditemukan daun yang rusak atau gugur lebih banyak dari biasanya.'),
+(7, 'G07', 'Lapisan putih seperti tepung pada daun', 'Terdapat lapisan putih menyerupai tepung pada permukaan daun.'),
+(8, 'G08', 'Daun mengalami perubahan bentuk atau menggulung', 'Daun tampak melengkung, menggulung, atau mengalami perubahan bentuk.'),
+(9, 'G09', 'Pertumbuhan tanaman melambat', 'Pertumbuhan daun atau tunas baru terlihat lebih lambat dari biasanya.'),
+(10, 'G10', 'Daun berlubang', 'Terdapat lubang pada bagian jaringan daun.'),
+(11, 'G11', 'Terlihat serangga atau ulat pada tanaman', 'Ditemukan organisme yang diduga menjadi hama pada daun atau batang.'),
+(12, 'G12', 'Tepi daun terkoyak atau termakan', 'Bagian tepi daun terlihat terkoyak atau hilang akibat dimakan.'),
+(13, 'G13', 'Daun layu atau menggulung', 'Daun tampak lemas, terkulai, atau menggulung.'),
+(14, 'G14', 'Ujung atau tepi daun mengering', 'Bagian ujung atau tepi daun tampak kering.'),
+(15, 'G15', 'Media tanam sangat kering', 'Media tanam terasa kering saat diperiksa.');
 
-('G03', 'Akar berwarna gelap dan bertekstur lembek',
-'Akar tampak lebih gelap dan tidak kokoh saat diperiksa.'),
+--
+-- Indeks untuk tabel yang dibuang
+--
 
-('G04', 'Bercak cokelat atau kehitaman pada daun',
-'Muncul bercak berwarna cokelat atau gelap pada jaringan daun.'),
+--
+-- Indeks untuk tabel `diseases`
+--
+ALTER TABLE `diseases`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `code` (`code`);
 
-('G05', 'Bercak pada daun semakin meluas',
-'Ukuran atau area bercak pada daun terlihat bertambah.'),
+--
+-- Indeks untuk tabel `knowledge_base`
+--
+ALTER TABLE `knowledge_base`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `uq_rule` (`disease_id`,`symptom_id`),
+  ADD KEY `fk_kb_symptom` (`symptom_id`);
 
-('G06', 'Daun mengalami kerusakan atau rontok',
-'Ditemukan daun yang rusak atau gugur lebih banyak dari biasanya.'),
+--
+-- Indeks untuk tabel `symptoms`
+--
+ALTER TABLE `symptoms`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `code` (`code`);
 
-('G07', 'Lapisan putih seperti tepung pada daun',
-'Terdapat lapisan putih menyerupai tepung pada permukaan daun.'),
+--
+-- AUTO_INCREMENT untuk tabel yang dibuang
+--
 
-('G08', 'Daun mengalami perubahan bentuk atau menggulung',
-'Daun tampak melengkung, menggulung, atau mengalami perubahan bentuk.'),
+--
+-- AUTO_INCREMENT untuk tabel `diseases`
+--
+ALTER TABLE `diseases`
+  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
 
-('G09', 'Pertumbuhan tanaman melambat',
-'Pertumbuhan daun atau tunas baru terlihat lebih lambat dari biasanya.'),
+--
+-- AUTO_INCREMENT untuk tabel `knowledge_base`
+--
+ALTER TABLE `knowledge_base`
+  MODIFY `id` int NOT NULL AUTO_INCREMENT;
 
-('G10', 'Daun berlubang',
-'Terdapat lubang pada bagian jaringan daun.'),
+--
+-- AUTO_INCREMENT untuk tabel `symptoms`
+--
+ALTER TABLE `symptoms`
+  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=16;
 
-('G11', 'Terlihat serangga atau ulat pada tanaman',
-'Ditemukan organisme yang diduga menjadi hama pada daun atau batang.'),
+--
+-- Ketidakleluasaan untuk tabel pelimpahan (Dumped Tables)
+--
 
-('G12', 'Tepi daun terkoyak atau termakan',
-'Bagian tepi daun terlihat terkoyak atau hilang akibat dimakan.'),
+--
+-- Ketidakleluasaan untuk tabel `knowledge_base`
+--
+ALTER TABLE `knowledge_base`
+  ADD CONSTRAINT `fk_kb_disease` FOREIGN KEY (`disease_id`) REFERENCES `diseases` (`id`) ON DELETE CASCADE,
+  ADD CONSTRAINT `fk_kb_symptom` FOREIGN KEY (`symptom_id`) REFERENCES `symptoms` (`id`) ON DELETE CASCADE;
+COMMIT;
 
-('G13', 'Daun layu atau menggulung',
-'Daun tampak lemas, terkulai, atau menggulung.'),
-
-('G14', 'Ujung atau tepi daun mengering',
-'Bagian ujung atau tepi daun tampak kering.'),
-
-('G15', 'Media tanam sangat kering',
-'Media tanam terasa kering saat diperiksa.');
-
--- 6. Basis aturan MB dan MD
--- Nilai berikut masih berupa nilai simulasi awal,
--- bukan nilai yang sudah divalidasi oleh pakar.
-
-INSERT INTO knowledge_base
-(disease_id, symptom_id, mb, md) VALUES
-
--- P01: Busuk akar
-(1, 1, 0.750, 0.100),
-(1, 2, 0.900, 0.020),
-(1, 3, 0.950, 0.010),
-
--- P02: Bercak daun
-(2, 4, 0.900, 0.020),
-(2, 5, 0.800, 0.050),
-(2, 6, 0.650, 0.100),
-
--- P03: Embun tepung
-(3, 7, 0.950, 0.010),
-(3, 8, 0.900, 0.020),
-(3, 9, 0.450, 0.100),
-
--- P04: Serangan hama pemakan daun
-(4, 10, 0.900, 0.020),
-(4, 11, 0.950, 0.010),
-(4, 12, 0.850, 0.030),
-
--- P05: Stres kekurangan air
-(5, 13, 0.850, 0.050),
-(5, 14, 0.800, 0.050),
-(5, 15, 0.950, 0.010);
+/*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
+/*!40101 SET CHARACTER_SET_RESULTS=@OLD_CHARACTER_SET_RESULTS */;
+/*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
