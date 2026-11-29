@@ -1,11 +1,11 @@
-PLANTCARE — SISTEM PAKAR DETEKSI MASALAH TANAMAN HIAS
+TANAMI — SISTEM PAKAR DETEKSI MASALAH TANAMAN HIAS
 Metode: Certainty Factor (CF)
 Teknologi: PHP + MySQL + HTML/CSS
 Target: Laragon / localhost
 
 CARA MENJALANKAN
-1. Ekstrak folder plantcare ke:
-   C:\laragon\www\plantcare
+1. Ekstrak folder TANAMI ke:
+   C:\laragon\www\TANAMI
 2. Buka Laragon, lalu klik Start All.
 3. Buka http://localhost/phpmyadmin
 4. Pilih tab Import, unggah database.sql, lalu jalankan.
@@ -13,7 +13,7 @@ CARA MENJALANKAN
 5. Jika akun MySQL kamu memakai password, ubah $pass pada config.php.
    Default Laragon sering menggunakan user root tanpa password.
 6. Buka:
-   http://localhost/plantcare/
+   http://localhost/TANAMI/
 
 ALUR SISTEM
 1. Pengguna mengisi tingkat keyakinan untuk setiap gejala.
@@ -41,7 +41,7 @@ Tidak ada halaman admin sesuai pilihan pengguna. Pengelolaan basis pengetahuan
 dilakukan melalui database phpMyAdmin.
 
 STRUKTUR
-plantcare/
+TANAMI/
   config.php
   database.sql
   index.php
